@@ -16,6 +16,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Xml.Serialization;
 using Microsoft.EntityFrameworkCore;
 using YantraJs.Impl;
 
@@ -1197,7 +1198,8 @@ public class Tests13 : Base
     }
 
     [Test]
-    [Platform("win")]
+    ///[Ignore("System.Drawing is not supported on macOS")]
+    [Platform(Include = "win, macosx")]
     public void Font_Clone()
     {
         // Arrange
